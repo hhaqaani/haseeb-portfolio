@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyan: #00f0ff;
+  --purple: #7a00ff;
+  --bg: #0a0a0a;
+  --surface: #111118;
+  --border: #1e1e2e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: #e0e0e0; font-family: Inter, sans-serif; overflow-x: hidden; cursor: none; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; box-shadow: 0 0 6px rgba(0,240,255,0.6); }
+::selection { background: rgba(0,240,255,0.2); color: var(--cyan); }
+
+.grid-bg {
+  background-image: linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 40px 40px; } }
+
+.scan-line::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.4), transparent);
+  animation: scanLine 4s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+@keyframes scanLine { 0% { top: -2px; } 100% { top: 100vh; } }
+
+.glow-cyan { text-shadow: 0 0 10px rgba(0,240,255,0.8), 0 0 20px rgba(0,240,255,0.4), 0 0 40px rgba(0,240,255,0.2); }
+.glow-purple { text-shadow: 0 0 10px rgba(122,0,255,0.8), 0 0 20px rgba(122,0,255,0.4); }
+.glass { background: rgba(17,17,24,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(0,240,255,0.1); }
+
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+.terminal-cursor { display:inline-block; width:10px; height:1.2em; background:var(--cyan); vertical-align:text-bottom; animation:blink 1s step-end infinite; box-shadow:0 0 8px var(--cyan); }
+
+.section-label { font-family: "Share Tech Mono", monospace; font-size: 0.7rem; letter-spacing: 0.3em; color: var(--cyan); text-transform: uppercase; opacity: 0.7; }
+
+.cursor { width:12px; height:12px; border:1px solid var(--cyan); border-radius:50%; position:fixed; pointer-events:none; z-index:99999; box-shadow:0 0 8px var(--cyan); mix-blend-mode:screen; }
+.cursor-follower { width:32px; height:32px; border:1px solid rgba(0,240,255,0.3); border-radius:50%; position:fixed; pointer-events:none; z-index:99998; mix-blend-mode:screen; }
+
+.noise::before {
+  content:""; position:fixed; top:-50%; left:-50%; right:-50%; bottom:-50%;
+  width:200%; height:200%;
+  background:transparent url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4t5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAFVklEQVR4XpWWB67c2BUFb3g557T/hRo9/WUMZHlgr4Bg8Z4qQgQJlHI4A8SzFVrapvmTF9O7dme8+IG6Q5pSRkjNaHb9m9DGrVrPGZN8h6DPKkMm+Q7JOoRUNzFxNB0RzImOyDaTDQyUHGmXJ1DmtHknJtOzKjg5JY7xyFYn9QHBB0EfmDkJI9MjGHnP7AoB6UIzBqPgKSIkF8wDXhGLqhcKECKoWIKGBLkKmtHgbSSdLr9dJRzIhfb9L6mCCkZ7/gxJoREFjQr0vGlnT3DP3O4vLcaqhkRu0bQFAl0e30Rc7IqAfAH4UPy3/mHuoYKEiQ8vAD10J4RGWqFZHBg3YIEgIOvJfJSM5mFQ==") repeat;
+  opacity:0.015; pointer-events:none; z-index:9998;
+}
